@@ -1,5 +1,5 @@
 // Promotes an existing account to admin. Usage: npm run admin:promote -- someone@example.com
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 const db = require('../db');
 
 const email = (process.argv[2] || '').trim().toLowerCase();

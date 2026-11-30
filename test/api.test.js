@@ -48,6 +48,11 @@ test('health reports the database', async () => {
   assert.equal(body.database, 'connected');
 });
 
+test('a POST without a JSON body is a 400, not a 500', async () => {
+  // No Content-Type, so express.json() skips the request and leaves req.body unset.
+  assert.equal((await fetch(`${base}/api/auth/login`, { method: 'POST' })).status, 400);
+});
+
 test('register validates input and rejects duplicates', async () => {
   assert.equal((await call('POST', '/api/auth/register', { body: { email: 'x', name: 'n', password: 'a-good-password' } })).status, 400);
   assert.equal((await call('POST', '/api/auth/register', { body: { email: 'a@b.co', name: 'n', password: 'short' } })).status, 400);

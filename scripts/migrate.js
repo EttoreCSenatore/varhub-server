@@ -1,7 +1,7 @@
 // Applies db/migrations/*.sql in order, once each. Usage: npm run db:migrate  (or db:seed for demo data)
 const fs = require('fs');
 const path = require('path');
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 const db = require('../db');
 
 const DIR = path.join(__dirname, '..', 'db', 'migrations');

@@ -20,6 +20,9 @@ app.use(cors({
   },
 }));
 app.use(express.json({ limit: '100kb' }));
+// Express 5 leaves req.body undefined when no JSON body was sent; keep the
+// Express 4 behaviour so controllers answer 400, not 500.
+app.use((req, _res, next) => { req.body ??= {}; next(); });
 
 app.get('/', (req, res) => {
   res.json({
