@@ -1,5 +1,5 @@
 const { Pool } = require('pg');
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 
 const isLocal = ['localhost', '127.0.0.1', '::1'].includes(process.env.DB_HOST);
 // TLS is on for remote hosts (Neon) and verified by default; DB_SSL=false disables it (local Docker).

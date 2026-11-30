@@ -1,7 +1,7 @@
 // Resets a PUBLIC DEMO database: wipes users, feedback and events, reseeds the sample projects, creates a demo
 // admin and simulates a few weeks of visitor activity so the dashboard looks alive.
 // DANGER: deletes data. It refuses to run unless DEMO_MODE=1 is set explicitly. Never set it on a real installation.
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 const bcrypt = require('bcryptjs');
 const db = require('../db');
 const { migrate, seed } = require('./migrate');
