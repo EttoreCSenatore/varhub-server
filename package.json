@@ -23,7 +23,7 @@
     "express-rate-limit": "^8.7.5",
     "firebase-admin": "^14.5.1",
     "helmet": "^8.0.0",
-    "jose": "^5.10.0",
+    "jose": "^6.2.19",
     "pg": "^8.23.1"
   },
   "engines": {
