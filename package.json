@@ -27,7 +27,7 @@
     "pg": "^8.23.1"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "devDependencies": {
     "yaml": "^2.9.1"
